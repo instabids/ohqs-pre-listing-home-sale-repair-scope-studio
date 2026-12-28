@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run Python validator (OHQS v1.13.0 counts, §3.5 safety, DOM & link hygiene)
+      - name: Run Python validator (OHQS v1.14.0 counts, §3.5 safety, DOM & link hygiene)
         run: python3 tests/validate_prelisting_studio.py
       - name: Verify JS syntax with Node vm.Script
         run: |
