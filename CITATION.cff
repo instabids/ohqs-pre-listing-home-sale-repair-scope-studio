@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-title: "ohqs-pre-listing-home-sale-repair-scope-studio: Offline Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio (OHQS v1.14.0)"
+title: "ohqs-pre-listing-home-sale-repair-scope-studio: Offline Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio (OHQS v1.15.0)"
 message: "If you use this tool or bundled OHQS data in workflows, real-estate guides, or research, please cite it as below."
 type: software
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/instabids/ohqs-pre-listing-home-sale-repair-scope-studio"

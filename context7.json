@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "ohqs-pre-listing-home-sale-repair-scope-studio (OHQS v1.14.0)",
-  "description": "Offline-first, zero-cookie, zero-fetch Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio powered by OHQS v1.14.0 (83 trade packs, 81 live 5-module packs, 77 municipal permit overlays across 45 states + DC / 63 cities) with §3.5 physical safety guidance and anonymous 3-bid RFP exports.",
+  "projectTitle": "ohqs-pre-listing-home-sale-repair-scope-studio (OHQS v1.15.0)",
+  "description": "Offline-first, zero-cookie, zero-fetch Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio powered by OHQS v1.15.0 (87 trade packs, 85 live 5-module packs, 77 municipal permit overlays across 45 states + DC / 63 cities) with §3.5 physical safety guidance and anonymous 3-bid RFP exports.",
   "folders": ["site", "scripts", "tests"],
   "excludeFolders": [".git"],
   "rules": [
