@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-Listing Home Sale Repair &amp; Inspection-Prep Scope Studio — OHQS v1.11.2</title>
+  <meta name="description" content="Offline-first, zero-cookie Pre-Listing Home Sale Repair &amp; Inspection-Prep Scope Studio powered by Open Home Quote Standard (OHQS) v1.11.2 (59 trade packs, 75 municipal permit overlays).">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d0d7de;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-ink: #9a3412;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.5rem 1.25rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.55rem; }
+    header p { margin: 0; color: #cbd5e1; max-width: 78ch; font-size: 0.95rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    main { padding: 1.25rem 0 3rem; }
+    .safety-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+    }
+    .safety-banner strong { display: block; margin-bottom: 0.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1.05fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+    .card h2 { margin: 0 0 0.6rem; font-size: 1.12rem; }
+    .card h3 { margin: 0.9rem 0 0.4rem; font-size: 0.98rem; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 0.55rem 0 0.22rem; }
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.48rem 0.82rem;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.preset { background: var(--accent-soft); border-color: #99f6e4; color: #115e59; }
+    button.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+      margin-top: 0.65rem;
+      background: #fbfcfd;
+    }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin-right: 0.35rem;
+    }
+    .pill.p1 { background: #fee2e2; color: #991b1b; }
+    .pill.p2 { background: #fef3c7; color: #92400e; }
+    .pill.p3 { background: #dbeafe; color: #1e40af; }
+    .pill.p4 { background: #dcfce7; color: #166534; }
+    ul.clean { margin: 0.35rem 0 0.5rem 1.15rem; padding: 0; font-size: 0.88rem; }
+    ul.clean li { margin: 0.2rem 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+    th, td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .overlay-box {
+      border-left: 4px solid var(--accent);
+      background: #f8fafc;
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; word-break: break-all; }
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 1.25rem 0 2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer a { color: #0f766e; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; padding: 0.5rem 0; }
+      header p, .badge { color: #222; background: transparent; border: 1px solid #999; }
+      .card { border: 1px solid #999; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Pre-Listing Home Sale Repair &amp; Inspection-Prep Scope Studio</h1>
+      <p>Organize pre-listing repairs and buyer-inspection prep items by priority tier and trade, attach standardized Open Home Quote Standard (OHQS) v1.11.2 scope checklists and municipal permit rules, and export anonymous 3-bid contractor RFP packets (Bidder A / Bidder B / Bidder C).</p>
+      <div class="badges" id="headerBadges"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="safety-banner" aria-label="Physical safety guidance">
+      <strong>Physical Safety Notice (OHQS STANDARD.md §3.5 — Ground-Level Safe-Distance Documentation Only)</strong>
+      When documenting pre-listing conditions for contractors or buyer-inspection readiness, photograph only from dry, stable ground or floor areas. Never climb onto roofs, never open electrical panel doors or remove dead-front covers, never step into standing water near outlets or appliances, and leave hands-on diagnostics to qualified trades on site. This tool produces written scope packets only — no price estimates, seller-credit figures, or legal/real-estate advice.
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card no-print">
+        <h2>1. Listing Context &amp; Municipal Permit Lookup</h2>
+        <div class="row">
+          <div>
+            <label for="propLabel">Property Label (no personal contact info)</label>
+            <input id="propLabel" type="text" value="Pre-Listing Prep — Single-Family Residence">
+          </div>
+          <div>
+            <label for="targetDate">Target Listing Readiness Date</label>
+            <input id="targetDate" type="date" value="2027-01-15">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="stateFilter">Filter Permit Overlays by State (45 States + DC)</label>
+            <select id="stateFilter"></select>
+          </div>
+          <div>
+            <label for="overlaySelect">Municipal Permit Overlay (75 Published Rules)</label>
+            <select id="overlaySelect"></select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="preset" data-preset="exterior">Preset: Exterior &amp; Roof Prep</button>
+          <button type="button" class="preset" data-preset="systems">Preset: Electrical, HVAC &amp; Plumbing</button>
+          <button type="button" class="preset" data-preset="interior">Preset: Interior Refresh &amp; Floors</button>
+          <button type="button" class="preset" data-preset="drainage">Preset: Foundation &amp; Drainage</button>
+        </div>
+
+        <h2 style="margin-top:1.15rem;">2. Add Pre-Listing Repair Item</h2>
+        <div class="row">
+          <div>
+            <label for="tradeSelect">OHQS v1.11.2 Trade Pack (59 Packs)</label>
+            <select id="tradeSelect"></select>
+          </div>
+          <div>
+            <label for="tierSelect">Listing Priority Tier</label>
+            <select id="tierSelect">
+              <option value="P1: Safety &amp; Disclosure">P1: Safety &amp; Disclosure</option>
+              <option value="P2: Mechanical &amp; Systems">P2: Mechanical &amp; Systems</option>
+              <option value="P3: Exterior Envelope &amp; Curb Appeal">P3: Exterior Envelope &amp; Curb Appeal</option>
+              <option value="P4: Interior Refresh">P4: Interior Refresh</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="areaInput">Room / Elevation / System Area</label>
+            <input id="areaInput" type="text" placeholder="e.g., South roof slope, garage closed panel wall, hall bath">
+          </div>
+          <div>
+            <label for="timingSelect">Target Completion Window</label>
+            <select id="timingSelect">
+              <option value="Before listing photos">Before listing photos</option>
+              <option value="Before buyer inspection">Before buyer inspection</option>
+              <option value="Before closing / walk-through">Before closing / walk-through</option>
+            </select>
+          </div>
+        </div>
+        <label for="noteInput">Observed Condition &amp; Pre-Listing Objective (no dollar figures)</label>
+        <textarea id="noteInput" placeholder="Describe the visible condition from safe ground/floor distance and what the contractor's written bid should confirm."></textarea>
+        <div class="btn-row">
+          <button type="button" class="primary" id="addItemBtn">Add Repair Item to Scope</button>
+          <button type="button" id="clearItemsBtn" class="danger">Clear All Items</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Selected Municipal Permit Summary &amp; Source Digest</h2>
+        <div id="overlayPanel" class="muted">Select a published municipal permit overlay to attach primary-source permit rules and submittal checklists to your packet.</div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:1rem;">
+      <div class="item-head">
+        <div>
+          <h2>4. Pre-Listing Scope Queue &amp; Anonymous 3-Bid RFP Packet</h2>
+          <p class="muted" id="queueSummary">0 repair items across 0 trades.</p>
+        </div>
+        <div class="btn-row no-print" style="margin-top:0;">
+          <button type="button" class="primary" id="printBtn">Print / Save PDF</button>
+          <button type="button" id="mdBtn">Download Markdown (.md)</button>
+          <button type="button" id="csvBtn">Download CSV (.csv)</button>
+          <button type="button" id="jsonBtn">Download JSON (.json)</button>
+        </div>
+      </div>
+
+      <div id="itemsContainer"></div>
+      <div id="tradeGroupsContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <strong>Canonical InstaBids Resources:</strong>
+        <a href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Contractor Bid-Sheet Builder</a> ·
+        <a href="https://instabids.ai/us/tools/contractor-written-scope-and-change-order-builder" rel="nofollow noopener noreferrer">Written Scope &amp; Change-Order Builder</a> ·
+        <a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Hub</a> ·
+        <a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Coverage Directory</a> ·
+        <a href="https://instabids.ai" rel="nofollow noopener noreferrer">InstaBids</a>
+      </p>
+      <p>Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it.</p>
+      <p>Code: MIT. Bundled OHQS v1.11.2 schemas &amp; municipal overlays: CC BY 4.0 — InstaBids Labs, Inc. Zero cookies, zero storage, zero network requests.</p>
+    </div>
+  </footer>
+
+  <script src="prelisting-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var DATA = window.OHQS_PRELISTING_DATA;
+      if (!DATA) return;
+
+      var TRADES_BY_ID = {};
+      DATA.trades.forEach(function (t) { TRADES_BY_ID[t.pack_id] = t; });
+      var OVERLAYS_BY_ID = {};
+      DATA.overlays.forEach(function (o) { OVERLAYS_BY_ID[o.overlay_id] = o; });
+
+      var state = {
+        items: [],
+        selectedOverlayId: DATA.overlays[0] ? DATA.overlays[0].overlay_id : ""
+      };
+
+      var PRESETS = {
+        exterior: [
+          { pack_id: "roof.repair", tier: "P3: Exterior Envelope & Curb Appeal", area: "Roof slopes & flashing (ground view)", timing: "Before listing photos", note: "Confirm missing shingles, pipe-boot seals, and ridge vents from safe inspection; provide written scope with flashing details." },
+          { pack_id: "gutter.repair", tier: "P3: Exterior Envelope & Curb Appeal", area: "Front & rear eaves", timing: "Before listing photos", note: "Re-pitch sagging gutter runs and confirm downspout extensions discharge away from foundation." },
+          { pack_id: "siding.repair", tier: "P3: Exterior Envelope & Curb Appeal", area: "Exterior trim & lap siding", timing: "Before listing photos", note: "Replace split siding boards and weathered trim around windows and corners; match existing profile." },
+          { pack_id: "exterior_painting.maintenance", tier: "P3: Exterior Envelope & Curb Appeal", area: "Trim, fascia & front entry", timing: "Before listing photos", note: "Prep peeling trim surfaces, prime bare wood, and apply two exterior finish coats." }
+        ],
+        systems: [
+          { pack_id: "electrical_panel.repair", tier: "P1: Safety & Disclosure", area: "Closed main electrical panel wall", timing: "Before buyer inspection", note: "Qualified electrician to evaluate closed panel documentation, labeling, and any tripped circuits on site; do not open panel door prior to evaluation." },
+          { pack_id: "hvac.repair", tier: "P2: Mechanical & Systems", area: "Air handler & outdoor condenser", timing: "Before buyer inspection", note: "Service heating/cooling equipment, document coil/condensate drain condition, and confirm thermostat operation." },
+          { pack_id: "water_heater.replacement", tier: "P2: Mechanical & Systems", area: "Utility closet / garage", timing: "Before buyer inspection", note: "Evaluate end-of-life tank unit and scope code-compliant replacement including pan, T&P discharge line, and shutoff valve." },
+          { pack_id: "plumbing.repair", tier: "P2: Mechanical & Systems", area: "Kitchen & hall bath supply/drains", timing: "Before buyer inspection", note: "Repair slow drains and minor under-sink drips; confirm dry cabinet base and shutoff valves." }
+        ],
+        interior: [
+          { pack_id: "interior_painting.maintenance", tier: "P4: Interior Refresh", area: "Main living area & hallways", timing: "Before listing photos", note: "Patch nail pops and scuffs, prime repaired spots, and repaint walls in neutral flat/eggshell finish." },
+          { pack_id: "drywall.repair", tier: "P4: Interior Refresh", area: "Ceiling seam & stair wall", timing: "Before listing photos", note: "Tape, float, sand, and blend texture on minor drywall cracks before repainting." },
+          { pack_id: "flooring.replacement", tier: "P4: Interior Refresh", area: "Primary bedroom & hallway", timing: "Before listing photos", note: "Remove worn carpet/flooring, confirm subfloor flatness, and install matched flooring with clean transitions." },
+          { pack_id: "bathroom.renovation", tier: "P4: Interior Refresh", area: "Guest bathroom", timing: "Before listing photos", note: "Refresh vanity caulking, grout lines, and exhaust fan venting to exterior." }
+        ],
+        drainage: [
+          { pack_id: "foundation.repair", tier: "P1: Safety & Disclosure", area: "Perimeter foundation wall", timing: "Before buyer inspection", note: "Document visible exterior hairline cracks and confirm written structural repair method and warranty terms." },
+          { pack_id: "basement_waterproofing.repair", tier: "P1: Safety & Disclosure", area: "Lower-level perimeter wall", timing: "Before buyer inspection", note: "Address damp perimeter wall staining from dry areas only; specify interior drainage or sump discharge routing." },
+          { pack_id: "concrete.repair", tier: "P3: Exterior Envelope & Curb Appeal", area: "Front walkway & driveway apron", timing: "Before listing photos", note: "Correct uneven trip hazard slab joints and seal expansion joints." },
+          { pack_id: "fence.repair", tier: "P3: Exterior Envelope & Curb Appeal", area: "Backyard perimeter fence", timing: "Before listing photos", note: "Reset leaning posts in concrete footings and replace damaged pickets and gate latch." }
+        ]
+      };
+
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "className") node.className = attrs[k];
+            else node.setAttribute(k, attrs[k]);
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function tierClass(tier) {
+        if (tier.indexOf("P1") === 0) return "pill p1";
+        if (tier.indexOf("P2") === 0) return "pill p2";
+        if (tier.indexOf("P3") === 0) return "pill p3";
+        return "pill p4";
+      }
+
+      function renderHeaderBadges() {
+        var box = document.getElementById("headerBadges");
+        clearNode(box);
+        var labels = [
+          "OHQS v" + DATA.ohqs_version,
+          DATA.counts.trades + " Trade Packs",
+          DATA.counts.five_module_packs + " Five-Module Packs",
+          DATA.counts.overlays + " Permit Overlays (" + DATA.counts.cities + " Cities)",
+          "§3.5 Safe · Zero Fetch · Zero Cookies"
+        ];
+        labels.forEach(function (lbl) { box.appendChild(el("span", { className: "badge" }, lbl)); });
+      }
+
+      function populateSelectors() {
+        var tradeSel = document.getElementById("tradeSelect");
+        clearNode(tradeSel);
+        DATA.trades.forEach(function (t) {
+          var opt = el("option", { value: t.pack_id }, t.pack_id + " (" + t.trade_slug + " · " + t.job_mode + ")");
+          tradeSel.appendChild(opt);
+        });
+
+        var stateSel = document.getElementById("stateFilter");
+        clearNode(stateSel);
+        stateSel.appendChild(el("option", { value: "ALL" }, "All 46 Jurisdictions (45 States + DC)"));
+        var stSet = {};
+        DATA.overlays.forEach(function (o) { stSet[o.state] = true; });
+        Object.keys(stSet).sort().forEach(function (st) {
+          stateSel.appendChild(el("option", { value: st }, st));
+        });
+        populateOverlaySelect("ALL");
+      }
+
+      function populateOverlaySelect(stateCode) {
+        var ovSel = document.getElementById("overlaySelect");
+        clearNode(ovSel);
+        var list = DATA.overlays.filter(function (o) { return stateCode === "ALL" || o.state === stateCode; });
+        list.forEach(function (o) {
+          ovSel.appendChild(el("option", { value: o.overlay_id }, o.city + ", " + o.state + " — " + o.trade_slug));
+        });
+        if (list.length > 0) {
+          state.selectedOverlayId = list[0].overlay_id;
+          ovSel.value = state.selectedOverlayId;
+        }
+        renderOverlayPanel();
+      }
+
+      function renderOverlayPanel() {
+        var box = document.getElementById("overlayPanel");
+        clearNode(box);
+        var o = OVERLAYS_BY_ID[state.selectedOverlayId];
+        if (!o) {
+          box.appendChild(el("p", { className: "muted" }, "No overlay selected."));
+          return;
+        }
+        var wrap = el("div", { className: "overlay-box" });
+        wrap.appendChild(el("strong", null, o.city + ", " + o.state + " (" + o.county + ") — " + o.local_building_department));
+        wrap.appendChild(el("p", { className: "muted", style: "margin:0.25rem 0;" }, "Ordinance / Packet: " + o.ordinance_or_packet + " · Checked: " + o.checked_on));
+        wrap.appendChild(el("p", { style: "margin:0.45rem 0;" }, o.permit_required_summary_en));
+
+        if (o.submittal_checklist && o.submittal_checklist.length) {
+          wrap.appendChild(el("h3", null, "Submittal Checklist"));
+          var ul = el("ul", { className: "clean" });
+          o.submittal_checklist.forEach(function (c) { ul.appendChild(el("li", null, c)); });
+          wrap.appendChild(ul);
+        }
+        if (o.source_urls && o.source_urls.length) {
+          wrap.appendChild(el("h3", null, "Primary Public-Record Sources"));
+          var sul = el("ul", { className: "clean" });
+          o.source_urls.forEach(function (u) {
+            var li = el("li");
+            li.appendChild(el("a", { href: u, target: "_blank", rel: "nofollow noopener noreferrer" }, u));
+            sul.appendChild(li);
+          });
+          wrap.appendChild(sul);
+        }
+        var digestEntries = Object.entries(o.capture_sha256s || {});
+        if (digestEntries.length) {
+          wrap.appendChild(el("h3", null, "Source Capture SHA-256 Digests"));
+          var dul = el("ul", { className: "clean" });
+          digestEntries.forEach(function (pair) {
+            dul.appendChild(el("li", { className: "mono" }, pair[0] + ": " + pair[1]));
+          });
+          wrap.appendChild(dul);
+        }
+        wrap.appendChild(el("p", { className: "muted", style: "margin-top:0.6rem;" }, o.public_disclaimer));
+        box.appendChild(wrap);
+      }
+
+      function renderQueue() {
+        var itemsBox = document.getElementById("itemsContainer");
+        var groupsBox = document.getElementById("tradeGroupsContainer");
+        var summary = document.getElementById("queueSummary");
+        clearNode(itemsBox);
+        clearNode(groupsBox);
+
+        var grouped = {};
+        state.items.forEach(function (item) {
+          if (!grouped[item.pack_id]) grouped[item.pack_id] = [];
+          grouped[item.pack_id].push(item);
+        });
+        var tradeKeys = Object.keys(grouped).sort();
+        summary.textContent = state.items.length + " pre-listing repair item(s) grouped across " + tradeKeys.length + " OHQS v" + DATA.ohqs_version + " trade pack(s).";
+
+        if (state.items.length === 0) {
+          itemsBox.appendChild(el("p", { className: "muted" }, "Add a repair item or click a pre-listing preset above to generate trade-grouped anonymous 3-bid contractor RFP packets."));
+          return;
+        }
+
+        state.items.forEach(function (item, idx) {
+          var card = el("div", { className: "item-card" });
+          var head = el("div", { className: "item-head" });
+          var left = el("div");
+          left.appendChild(el("span", { className: tierClass(item.tier) }, item.tier));
+          left.appendChild(el("strong", null, item.pack_id));
+          if (item.area) left.appendChild(el("span", { className: "muted" }, " · " + item.area));
+          if (item.timing) left.appendChild(el("span", { className: "muted" }, " · " + item.timing));
+          head.appendChild(left);
+
+          var delBtn = el("button", { type: "button", className: "danger no-print" }, "Remove");
+          delBtn.addEventListener("click", function () {
+            state.items.splice(idx, 1);
+            renderQueue();
+          });
+          head.appendChild(delBtn);
+          card.appendChild(head);
+          if (item.note) card.appendChild(el("p", { style: "margin:0.4rem 0 0;font-size:0.9rem;" }, item.note));
+          itemsBox.appendChild(card);
+        });
+
+        tradeKeys.forEach(function (pid) {
+          var trade = TRADES_BY_ID[pid];
+          var group = el("div", { className: "item-card", style: "background:#fff;border-color:#94a3b8;margin-top:1rem;" });
+          group.appendChild(el("h3", { style: "margin-top:0;" }, "Trade RFP Packet: " + pid + " (" + grouped[pid].length + " item(s))"));
+
+          if (trade && trade.scope_items.length) {
+            group.appendChild(el("strong", null, "OHQS Standardized Scope Checklist"));
+            var sul = el("ul", { className: "clean" });
+            trade.scope_items.slice(0, 8).forEach(function (s) { sul.appendChild(el("li", null, s)); });
+            group.appendChild(sul);
+          }
+          if (trade && trade.site_measurements.length) {
+            group.appendChild(el("strong", null, "Site Measurements (Closed-Panel / Safe-Distance Only)"));
+            var mul = el("ul", { className: "clean" });
+            trade.site_measurements.forEach(function (m) { mul.appendChild(el("li", null, m)); });
+            group.appendChild(mul);
+          }
+          if (trade && trade.exclusions.length) {
+            group.appendChild(el("strong", null, "Standardized Exclusions to Clarify in Writing"));
+            var eul = el("ul", { className: "clean" });
+            trade.exclusions.slice(0, 6).forEach(function (e) { eul.appendChild(el("li", null, e)); });
+            group.appendChild(eul);
+          }
+          if (trade && trade.photo_asks.length) {
+            group.appendChild(el("strong", null, "Ground-Level Safe-Distance Photo Checklist (§3.5)"));
+            var pul = el("ul", { className: "clean" });
+            trade.photo_asks.forEach(function (ph) { pul.appendChild(el("li", null, ph)); });
+            group.appendChild(pul);
+          }
+
+          var tbl = el("table");
+          var thead = el("thead");
+          var htr = el("tr");
+          ["Anonymous Bidder", "Written Scope Match (Y/N)", "Permit Handling Included?", "Completion Window", "Warranty & Closeout Notes"].forEach(function (h) {
+            htr.appendChild(el("th", null, h));
+          });
+          thead.appendChild(htr);
+          tbl.appendChild(thead);
+          var tbody = el("tbody");
+          ["Bidder A", "Bidder B", "Bidder C"].forEach(function (b) {
+            var tr = el("tr");
+            tr.appendChild(el("td", null, b));
+            tr.appendChild(el("td", null, "[ ] Yes  [ ] Clarify"));
+            tr.appendChild(el("td", null, "[ ] Yes  [ ] N/A"));
+            tr.appendChild(el("td", null, "_____ days"));
+            tr.appendChild(el("td", null, "Written terms / lien release"));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          group.appendChild(tbl);
+          groupsBox.appendChild(group);
+        });
+      }
+
+      function buildExportObject() {
+        var o = OVERLAYS_BY_ID[state.selectedOverlayId] || null;
+        return {
+          schema: "ohqs-pre-listing-home-sale-repair-scope-packet/v1",
+          ohqs_version: DATA.ohqs_version,
+          property_label: document.getElementById("propLabel").value.trim(),
+          target_listing_date: document.getElementById("targetDate").value,
+          safety_notice: "OHQS STANDARD.md §3.5: Ground-level safe-distance documentation only. Never climb roofs, open electrical panel doors, or step into standing water near outlets or appliances.",
+          municipal_overlay: o ? {
+            overlay_id: o.overlay_id,
+            city: o.city,
+            state: o.state,
+            department: o.local_building_department,
+            checked_on: o.checked_on,
+            permit_summary: o.permit_required_summary_en,
+            source_urls: o.source_urls,
+            capture_sha256s: o.capture_sha256s,
+            public_disclaimer: o.public_disclaimer
+          } : null,
+          repair_items: state.items.map(function (it) {
+            var tr = TRADES_BY_ID[it.pack_id] || null;
+            return {
+              pack_id: it.pack_id,
+              priority_tier: it.tier,
+              area: it.area,
+              target_window: it.timing,
+              notes: it.note,
+              bidders: ["Bidder A", "Bidder B", "Bidder C"],
+              ohqs_scope_items: tr ? tr.scope_items : [],
+              ohqs_site_measurements: tr ? tr.site_measurements : [],
+              ohqs_exclusions: tr ? tr.exclusions : [],
+              ohqs_safe_photo_asks: tr ? tr.photo_asks : []
+            };
+          })
+        };
+      }
+
+      function triggerDownload(filename, mime, content) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = el("a", { href: url, download: filename });
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function buildMarkdown(obj) {
+        var lines = [
+          "# Pre-Listing Home Sale Repair & Inspection-Prep Scope Packet",
+          "",
+          "- **Property:** " + obj.property_label,
+          "- **Target Listing Readiness Date:** " + obj.target_listing_date,
+          "- **Standard:** OHQS v" + obj.ohqs_version + " (CC BY 4.0 — zero price estimates, anonymous Bidder A / B / C RFP)",
+          "- **Safety (§3.5):** " + obj.safety_notice,
+          ""
+        ];
+        if (obj.municipal_overlay) {
+          lines.push("## Municipal Permit Overlay: " + obj.municipal_overlay.city + ", " + obj.municipal_overlay.state);
+          lines.push("- **Department:** " + obj.municipal_overlay.department + " (checked " + obj.municipal_overlay.checked_on + ")");
+          lines.push("- **Summary:** " + obj.municipal_overlay.permit_summary);
+          lines.push("- **Disclaimer:** " + obj.municipal_overlay.public_disclaimer);
+          lines.push("");
+        }
+        lines.push("## Trade-Grouped Repair Scope Items");
+        obj.repair_items.forEach(function (it, i) {
+          lines.push("### " + (i + 1) + ". [" + it.priority_tier + "] " + it.pack_id + (it.area ? " — " + it.area : ""));
+          lines.push("- **Target Window:** " + it.target_window);
+          if (it.notes) lines.push("- **Notes:** " + it.notes);
+          if (it.ohqs_scope_items.length) {
+            lines.push("- **OHQS Scope Items:**");
+            it.ohqs_scope_items.slice(0, 6).forEach(function (s) { lines.push("  - [ ] " + s); });
+          }
+          lines.push("- **Anonymous Bidders:** Bidder A / Bidder B / Bidder C");
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function csvCell(v) {
+        var s = String(v === undefined || v === null ? "" : v);
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+
+      function buildCsv(obj) {
+        var rows = [["priority_tier", "pack_id", "area", "target_window", "notes", "bidders", "overlay_id"].map(csvCell).join(",")];
+        var oid = obj.municipal_overlay ? obj.municipal_overlay.overlay_id : "";
+        obj.repair_items.forEach(function (it) {
+          rows.push([it.priority_tier, it.pack_id, it.area, it.target_window, it.notes, "Bidder A | Bidder B | Bidder C", oid].map(csvCell).join(","));
+        });
+        return rows.join("\n") + "\n";
+      }
+
+      document.getElementById("stateFilter").addEventListener("change", function (ev) {
+        populateOverlaySelect(ev.target.value);
+      });
+      document.getElementById("overlaySelect").addEventListener("change", function (ev) {
+        state.selectedOverlayId = ev.target.value;
+        renderOverlayPanel();
+      });
+      document.getElementById("addItemBtn").addEventListener("click", function () {
+        state.items.push({
+          pack_id: document.getElementById("tradeSelect").value,
+          tier: document.getElementById("tierSelect").value,
+          area: document.getElementById("areaInput").value.trim(),
+          timing: document.getElementById("timingSelect").value,
+          note: document.getElementById("noteInput").value.trim()
+        });
+        document.getElementById("areaInput").value = "";
+        document.getElementById("noteInput").value = "";
+        renderQueue();
+      });
+      document.getElementById("clearItemsBtn").addEventListener("click", function () {
+        state.items = [];
+        renderQueue();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("button[data-preset]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          state.items = (PRESETS[key] || []).map(function (x) { return Object.assign({}, x); });
+          renderQueue();
+        });
+      });
+      document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+      document.getElementById("mdBtn").addEventListener("click", function () {
+        triggerDownload("pre-listing-repair-scope-packet.md", "text/markdown;charset=utf-8", buildMarkdown(buildExportObject()));
+      });
+      document.getElementById("csvBtn").addEventListener("click", function () {
+        triggerDownload("pre-listing-repair-scope-packet.csv", "text/csv;charset=utf-8", buildCsv(buildExportObject()));
+      });
+      document.getElementById("jsonBtn").addEventListener("click", function () {
+        triggerDownload("pre-listing-repair-scope-packet.json", "application/json;charset=utf-8", JSON.stringify(buildExportObject(), null, 2) + "\n");
+      });
+
+      renderHeaderBadges();
+      populateSelectors();
+      state.items = PRESETS.exterior.map(function (x) { return Object.assign({}, x); });
+      renderQueue();
+    })();
+  </script>
+</body>
+</html>

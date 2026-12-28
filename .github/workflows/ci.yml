@@ -1,0 +1,32 @@
+name: Validate Pre-Listing Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python validator (OHQS v1.11.2 counts, §3.5 safety, DOM & link hygiene)
+        run: python3 tests/validate_prelisting_studio.py
+      - name: Verify JS syntax with Node vm.Script
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            new vm.Script(fs.readFileSync("site/prelisting-data.js", "utf8"));
+            const html = fs.readFileSync("site/index.html", "utf8");
+            const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)];
+            if (scripts.length < 1) throw new Error("Missing inline script");
+            for (const m of scripts) new vm.Script(m[1]);
+            console.log("PRELISTING_STUDIO_VM_OK");
+          '

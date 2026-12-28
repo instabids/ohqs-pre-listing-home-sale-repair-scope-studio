@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "ohqs-pre-listing-home-sale-repair-scope-studio (OHQS v1.11.2)",
+  "description": "Offline-first, zero-cookie, zero-fetch Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio powered by OHQS v1.11.2 (59 trade packs, 57 live 5-module packs, 75 municipal permit overlays across 45 states + DC / 61 cities) with §3.5 physical safety guidance and anonymous 3-bid RFP exports.",
+  "folders": ["site", "scripts", "tests"],
+  "excludeFolders": [".git"],
+  "rules": [
+    "Zero runtime fetch calls, zero browser storage/cookies, zero innerHTML, and zero invented dollar amounts, credits, or fee estimates.",
+    "Strictly enforce OHQS STANDARD.md §3.5 physical safety: ground-level safe-distance photo/video guidance only; never instruct sellers or agents to climb roofs, open electrical panel doors, or enter standing water near outlets or appliances.",
+    "Preserve anonymous Bidder A / Bidder B / Bidder C labels on contractor RFP packets and rel='nofollow noopener noreferrer' on all instabids.ai links."
+  ]
+}

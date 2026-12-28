@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "ohqs-pre-listing-home-sale-repair-scope-studio: Offline Pre-Listing Home Sale Repair & Inspection-Prep Scope Studio (OHQS v1.11.2)"
+message: "If you use this tool or bundled OHQS data in workflows, real-estate guides, or research, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/instabids/ohqs-pre-listing-home-sale-repair-scope-studio"
+url: "https://instabids.github.io/ohqs-pre-listing-home-sale-repair-scope-studio/"
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+keywords:
+  - open-standard
+  - ohqs
+  - real-estate
+  - pre-listing
+  - home-inspection
+  - home-improvement
+  - civic-tech
+  - json-schema
